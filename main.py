@@ -43,18 +43,6 @@ def get_analysis(pair):
         ema9 = float(close.ewm(span=9).mean().iloc[-1])
         ema21 = float(close.ewm(span=21).mean().iloc[-1])
         ema_txt = "Uptrend -> BUY" if ema9 > ema21 else "Downtrend -> SELL"
-        macd = close.ewm(span=12).mean() - close.ewm(span=26).mean()
-        macd_sig = macd.ewm(span=9).mean()
-        macd_txt = "Bullish -> BUY" if float(macd.iloc[-1]) > float(macd_sig.iloc[-1]) else "Bearish -> SELL"
-        sma20 = close.rolling(20).mean()
-        std20 = close.rolling(20).std()
-        upper = float((sma20 + std20*2).iloc[-1])
-        lower = float((sma20 - std20*2).iloc[-1])
-        middle = float(sma20.iloc[-1])
-        price = float(close.iloc[-1])
-        if price > upper: boll_txt = "Upper -> SELL"
-        elif price < lower: boll_txt = "Lower -> BUY"
-        else: boll_txt = "Middle"
         low14 = float(df['Low'].rolling(14).min().iloc[-1])
         high14 = float(df['High'].rolling(14).max().iloc[-1])
         stoch_val = (price - low14)/(high14 - low14)*100 if high14!=low14 else 50
@@ -72,17 +60,13 @@ def get_analysis(pair):
         votes_buy = 0; votes_sell = 0
         if ema9 > ema21: votes_buy+=1
         else: votes_sell+=1
-        if float(macd.iloc[-1]) > float(macd_sig.iloc[-1]): votes_buy+=1
-        else: votes_sell+=1
-        if price > upper: votes_sell+=1
-        elif price < lower: votes_buy+=1
         if rsi_val < 30: votes_buy+=1
         elif rsi_val > 70: votes_sell+=1
         if stoch_val < 20: votes_buy+=1
         elif stoch_val > 80: votes_sell+=1
         direction = "UP" if votes_buy > votes_sell else "DOWN"
         if max(votes_buy, votes_sell) < 2: return None
-        analysis = f"🔍 Analysis:\n• RSI: {rsi_txt}\n• EMA: {ema_txt}\n• MACD: {macd_txt}\n• Bollinger: {boll_txt}\n• Stoch: {stoch_txt}"
+        Analysis:\n• RSI: {rsi_txt}\n• EMA: {ema_txt}\n• Stoch: {stoch_txt}
         return direction, analysis, df, price
     except Exception as e:
         print(f"Error {pair}: {e}")
