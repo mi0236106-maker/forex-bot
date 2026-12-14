@@ -45,6 +45,7 @@ def get_analysis(pair):
         ema_txt = "Uptrend -> BUY" if ema9 > ema21 else "Downtrend -> SELL"
         low14 = float(df['Low'].rolling(14).min().iloc[-1])
         high14 = float(df['High'].rolling(14).max().iloc[-1])
+        price = float(close.iloc[-1])
         stoch_val = (price - low14)/(high14 - low14)*100 if high14!=low14 else 50
         if stoch_val > 80: stoch_txt = f"Overbought -> SELL ({stoch_val:.0f})"
         elif stoch_val < 20: stoch_txt = f"Oversold -> BUY ({stoch_val:.0f})"
