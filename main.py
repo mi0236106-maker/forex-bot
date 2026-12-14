@@ -135,7 +135,11 @@ def run_bot():
             bot.send_message(chat_id, analysis, reply_markup=get_keyboard())
             chart = make_chart(df, pair)
             bot.send_photo(chat_id, chart, caption=f"✔️ {pair}\n\n⏰ TIME : 1 MIN\n\n⏳ 20 SECONDS LEFT - GET READY!", reply_markup=get_keyboard())
-            time.sleep(20)
+            for _ in range(6):
+                new_result = get_analysis(pair)
+                if new_result:
+                    direction, analysis, df, price = new_result
+                time.sleep(10)
             if not alarm_on:
                 bot.send_message(chat_id, "🔕 Alarm turned OFF - Trade skipped", reply_markup=get_keyboard())
                 continue
@@ -145,7 +149,7 @@ def run_bot():
             bot.send_message(chat_id, f"🔍 {pair} Trade Finished. Analyzing ALL pairs for 3 Min 40 Sec to find BEST signal...")
             best_signal = None
             start = time.time()
-            while time.time() - start < 220:
+            while time.time() - start < 180:
                 if not alarm_on:
                     break
                 for p in PAIRS:
