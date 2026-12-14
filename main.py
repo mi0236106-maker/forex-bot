@@ -88,7 +88,7 @@ def make_chart(df, pair):
 def alarm_on_func(m):
     global alarm_on
     alarm_on = True
-    bot.send_message(m.chat.id, "🔔 Alarm ON ✅\nAlarm 20 sec before every trade.\nTrade 1 MIN | Wait 3 Min 40 Sec | Total 5 MIN", reply_markup=get_keyboard())
+    bot.send_message(m.chat.id, "🔔 Alarm ON ✅\nAlarm 60 sec analyzing before every trade.\nTrade 1 MIN | Analyzing 3 Min | Total 5 MIN", reply_markup=get_keyboard())
 
 @bot.message_handler(func=lambda m: m.text == "🔕 ALARM OFF")
 def alarm_off_func(m):
@@ -101,7 +101,7 @@ def alarm_off_func(m):
 def alarm_cmd(m):
     global alarm_on
     alarm_on = True
-    bot.send_message(m.chat.id, "🔔 Alarm ON ✅ via Bottom Menu\nAlarm 20 sec before every trade.\nTrade 1 MIN | Wait 3 Min 40 Sec | Total 5 MIN", reply_markup=get_keyboard())
+    bot.send_message(m.chat.id, "🔔 Alarm ON ✅ via Bottom Menu\nAlarm 60 sec analyzing before every trade.\nTrade 1 MIN | analyzing 3 min | Total 5 MIN", reply_markup=get_keyboard())
 
 @bot.message_handler(commands=['start'])
 def start(m):
@@ -110,7 +110,7 @@ def start(m):
         alarm_on = True
         bot.send_message(m.chat.id, "🔔 Alarm ON ✅ via Menu Button", reply_markup=get_keyboard())
     else:
-        bot.send_message(m.chat.id, "Ism154 Bot ON ✅\n5 Indicators - Kabir Style - 5 Min\n20 Sec Alarm + 60 Sec Trade + 3 Min 40 Sec Wait", reply_markup=get_keyboard())
+        bot.send_message(m.chat.id, "Ism154 Bot ON ✅\n5 Indicators - Kabir Style - 5 Min\n60 sec analyzing + 60 Sec Trade + 3 Min analyzing", reply_markup=get_keyboard())
         
 def run_bot():
     chat_id_str = os.environ.get("CHAT_ID")
@@ -134,7 +134,7 @@ def run_bot():
             direction, analysis, df, price = result
             bot.send_message(chat_id, analysis, reply_markup=get_keyboard())
             chart = make_chart(df, pair)
-            bot.send_photo(chat_id, chart, caption=f"✔️ {pair}\n\n⏰ TIME : 1 MIN\n\n⏳ 20 SECONDS LEFT - GET READY!", reply_markup=get_keyboard())
+            bot.send_photo(chat_id, chart, caption=f"✔️ {pair}\n\n⏰ TIME : 1 MIN\n\n⏳ 60 SECONDS LEFT - GET READY!", reply_markup=get_keyboard())
             for _ in range(6):
                 new_result = get_analysis(pair)
                 if new_result:
@@ -146,7 +146,7 @@ def run_bot():
             emoji = "⬆️ UP" if direction == "UP" else "⬇️ DOWN"
             bot.send_message(chat_id, f"✔️ {pair}\n\n{emoji}\n\n⏰ TIME : 1 MIN\n\n🟢 TRADE NOW! - 60 SEC CANDLE STARTED\n\n{analysis}", reply_markup=get_keyboard())
             time.sleep(60)
-            bot.send_message(chat_id, f"🔍 {pair} Trade Finished. Analyzing ALL pairs for 3 Min 40 Sec to find BEST signal...")
+            bot.send_message(chat_id, f"🔍 {pair} Trade Finished. Analyzing ALL pairs for 3 Min to find BEST signal...")
             best_signal = None
             start = time.time()
             while time.time() - start < 180:
