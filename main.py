@@ -67,7 +67,7 @@ def get_analysis(pair):
         elif stoch_val > 80: votes_sell+=1
         if votes_buy == votes_sell: return None
         direction = "UP" if votes_buy > votes_sell else "DOWN"
-        if max(votes_buy, votes_sell) < 2: return None
+        if max(votes_buy, votes_sell) < 3: return None
         analysis = f"📊 Analysis:\n• RSI: {rsi_txt}\n• EMA: {ema_txt}\n• Stoch: {stoch_txt}"
         return direction, analysis, df, price
     except Exception as e:
